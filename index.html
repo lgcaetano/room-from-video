@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#152035">
+<title>Data Lovers • Office in 3D</title>
+<style>:root{color-scheme:dark;--paper:#f5f7fa;--ink:#13213a;--fog:#d8deea;--edge:clamp(12px,2vw,27px);--foot:calc(var(--edge) + env(safe-area-inset-bottom));--top:calc(var(--edge) + env(safe-area-inset-top));--glass:rgba(16,28,46,.86);font:500 15px/1.35 Ubuntu Sans,SF Pro Text,Segoe UI,Helvetica,Arial,sans-serif;color:var(--paper);background:#111b2a}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body,main{width:100%;height:100%;padding:0;margin:0;overflow:hidden}main{position:relative;isolation:isolate;user-select:none;-webkit-user-select:none}[hidden]{display:none!important}button{border:0;background:none;color:inherit;cursor:pointer;font:inherit;padding:0;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;transition:color .16s,background .16s;letter-spacing:-.012em}button:disabled{opacity:.45;cursor:wait}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #8ec5ff;outline-offset:3px}button svg,span[data-icon] svg{height:21px;width:21px;display:block;pointer-events:none;flex:none}span[data-icon]{display:inline-flex;align-items:center;justify-content:center}#model,#cover,#stills,#match{position:absolute;inset:0;width:100%;height:100%;margin:0;outline:none;touch-action:none}#model{background:#ced5df;cursor:grab}#model:active{cursor:grabbing}canvas{display:block;touch-action:none}#cover{object-fit:cover;transition:opacity .38s;pointer-events:none}body:not(.loading) #cover{opacity:0}.panel,.tip{background:var(--glass);backdrop-filter:blur(24px) saturate(1.35);-webkit-backdrop-filter:blur(24px) saturate(1.35);box-shadow:0 4px 22px #10172324,inset 0 0 0 1px #dbe6ff24;border-radius:16px}#top{position:absolute;top:var(--top);left:max(var(--edge),env(safe-area-inset-left));right:max(var(--edge),env(safe-area-inset-right));display:flex;justify-content:space-between;pointer-events:none;align-items:start;gap:6px}#top>*{pointer-events:auto}.place{height:48px;min-width:0;padding:0 16px 0 13px;gap:11px;font-size:17px;letter-spacing:-.03em;font-weight:600}.place .symbol{color:#ffeece}.place .symbol svg{width:25px;height:25px}#title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.place span:last-child svg{width:16px;height:16px;opacity:.72;transition:transform .2s}.place[aria-expanded=true] span:last-child svg{transform:rotate(180deg)}.actions,.orbitTools{display:flex;padding:3px;gap:1px}.actions button,.orbitTools button,.stepper>button:not(#stepIn),#dismiss{width:42px;min-height:42px;border-radius:12px}#jump{position:absolute;z-index:3;top:calc(var(--top) + 56px);left:max(var(--edge),env(safe-area-inset-left));width:258px;max-width:calc(100% - 24px);display:grid;gap:3px;padding:6px;max-height:calc(100% - var(--top) - var(--foot) - 122px);overflow:auto;background:#111f34f5}#jump button{width:100%;justify-content:start;text-align:left;gap:13px;padding:6px;border-radius:12px;font-size:14px}#jump img{width:76px;height:47px;object-fit:cover;border-radius:7px;background:#344456}#jump button[aria-current=true]{background:#e7f2ff21}#switch,.stepper,.tip{display:flex;align-items:center;position:absolute;left:50%;transform:translate(-50%)}#switch{bottom:var(--foot);padding:5px;gap:2px;max-width:calc(100vw - 18px);border-radius:19px;background:#0e192be8}#switch button{min-height:44px;gap:8px;font-size:14px;padding:0 16px;border-radius:14px;font-weight:550;white-space:nowrap;color:#edf1f7}#switch button svg{width:19px;height:19px}#switch button[aria-pressed=true]{color:var(--ink);background:var(--paper);box-shadow:0 1px 4px #07102435}@media(hover:hover){.actions button:not(:disabled):hover,#dismiss:hover,#jump button:hover,.orbitTools button:hover,.stepper>button:hover,#switch button[aria-pressed=false]:hover{background:#bacfe625}.place:hover{background:#17263bf5}}.tip{padding:8px 14px;box-shadow:none;font-size:13px;line-height:1.35;bottom:calc(var(--foot) + 65px);white-space:nowrap;text-align:center;transition:opacity .25s;pointer-events:none;border-radius:11px}.tip.fade{opacity:0}.orbitTools,#mapWrap{position:absolute;right:max(var(--edge),env(safe-area-inset-right));bottom:var(--foot)}.orbitTools{flex-direction:column}#map{padding:9px;display:block;border-radius:inherit}#map svg{height:115px;width:73px}#pad{position:absolute;left:max(var(--edge),env(safe-area-inset-left));bottom:calc(var(--foot) + 83px);width:103px;height:103px;background:#1723386b;backdrop-filter:blur(6px);touch-action:none;border:1px solid #fbfdff5e;border-radius:100px}#pad i,#pad span{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px;border-radius:50%;background:#fbfdffed;box-shadow:0 1px 6px #12152237;pointer-events:none}#pad span{width:10px;height:10px;margin:-5px;background:#f8faff7d;box-shadow:0 -36px 0 -2px #f8faff8a,0 36px 0 -2px #f8faff8a,36px 0 0 -2px #f8faff8a,-36px 0 0 -2px #f8faff8a}#match,#stills{display:flex;align-items:center;justify-content:center;background:#131e2e}#stills img{width:100%;height:100%;object-fit:contain;position:relative;background:#111b2a}#match{--iw:min( calc((100vw - 54px)/2) ,calc((100dvh - var(--foot) - var(--top) - 36px)*.5625));--cut:50%}#pair{display:flex;gap:12px;position:relative}#pair figure{width:var(--iw);aspect-ratio:9/16;position:relative;margin:0;border-radius:12px;overflow:hidden}#pair img{width:100%;height:100%;display:block;object-fit:cover}figcaption{position:absolute;top:12px;left:12px;padding:6px 11px;background:#101b2dd9;box-shadow:0 1px 4px #0001;border:1px solid #ffffff30;font-size:13px;color:var(--paper);border-radius:8px;font-weight:530;white-space:nowrap}time{font-variant-numeric:tabular-nums;color:#d0dcef;margin-left:3px}#reveal,#divider{display:none}.stepper{bottom:calc(var(--foot) + 64px);padding:3px;min-height:42px;background:#132139ed;gap:1px}#stepIn{font-size:14px;gap:10px;padding:12px 11px;border-radius:12px;white-space:nowrap}#count{font-size:12px;color:#c8d2e1;letter-spacing:.015em;font-variant-numeric:tabular-nums}#stepIn svg{width:15px;height:15px;color:#f6e4c8}body[data-mode=compare] #pair{transform:translateY(-61px)}body[data-mode=compare] #match{--iw:min( calc((100vw - 56px)/2) ,calc((100dvh - var(--foot) - var(--top) - 127px)*.5625))}body[data-mode=compare] .stepper{background:#203047eb}body[data-mode=compare] #top .panel{background:#22324aeb}body.clean :is(#top,#mapWrap,#switch,.tip,.orbitTools,#stepper,#pad,#jump){visibility:hidden;opacity:0}body.clean #match{--iw:min( calc((100vw - 28px)/2) , 54dvh )}body.clean #match #pair{transform:none}#guide{color:var(--ink);background:#f5f7fa;width:min(442px,calc(100vw - 30px));margin:auto;max-height:calc(100dvh - 36px);padding:27px 29px 23px;border:none;border-radius:22px;box-shadow:0 18px 90px #0a111e47;font-size:14px;line-height:1.47}#guide::backdrop{background:#0b172c6b;backdrop-filter:blur(6px)}#dismiss{position:absolute;right:12px;top:11px}h1{font-size:23px;line-height:1.25;margin:0 0 20px;letter-spacing:-.04em}dl{margin:0;display:grid;grid-template-columns:72px 1fr;gap:13px 10px}dt{font-weight:670}dd{margin:0;font-weight:440}hr{border:0;border-top:1px solid #d6dce5;margin:18px 0 14px}kbd{font:inherit;font-size:12px;border-radius:4px;background:#fff;border:1px solid #cbd3df;padding:2px 5px;color:var(--ink)}#guide p{font-size:13px;margin:12px 0 0;color:#485569}@media(max-width:770px){#mapWrap,.orbitTools{bottom:calc(var(--foot) + 83px)}#map{padding:6px}#map svg{height:88px;width:56px}.tip{max-width:92vw;white-space:normal;width:max-content;top:calc(var(--top) + 58px);bottom:auto}#switch button{padding:0 12px}}@media(min-width:641px)and (max-aspect-ratio:3/2)and (min-height:551px){body[data-mode=compare] #match{--iw:min( calc((100vw - 42px)/2) ,calc((100dvh - var(--foot) - var(--top) - 185px)*.5625))}body[data-mode=compare] #pair{transform:translateY(-33px)}}@media(max-width:820px)and (orientation:portrait),(max-width:640px){body[data-mode=compare] #pair{transform:translateY(-35px)}body[data-mode=compare] #match{--iw:min( calc(100vw - 26px) ,calc((100dvh - var(--foot) - var(--top) - 183px)*.5625))}body.clean[data-mode=compare] #match{--iw:min(100vw, 56.25dvh )}#pair{width:var(--iw);aspect-ratio:9/16;display:block;overflow:hidden;border-radius:13px}#pair #render,#pair #source{position:absolute;inset:0;border-radius:0}#pair #source{clip-path:inset(0 calc(100% - var(--cut)) 0 0);z-index:2}#pair #render figcaption{right:10px;left:auto}#divider{position:absolute;display:block;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 5px #0004;left:var(--cut);transform:translate(-50%);pointer-events:none;z-index:3}#divider span{width:39px;height:39px;background:#fff;border-radius:50%;box-shadow:0 2px 13px #14203038;position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);color:var(--ink)}#reveal{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;appearance:none;margin:0;cursor:ew-resize;z-index:4;touch-action:none}#reveal::-webkit-slider-thumb{-webkit-appearance:none;width:1px;height:100%;background:#fff}#pair:focus-within{outline:3px solid #a6ceff;outline-offset:3px}}@media(max-width:570px){:root{--edge:12px}.place{padding:0 11px;gap:7px;font-size:15px;height:46px}.place .symbol svg{width:20px;height:20px}.actions{gap:0}.actions button{width:39px;min-height:40px}.actions button svg{width:19px;height:19px}#switch{width:calc(100% - 24px);max-width:400px;gap:2px}#switch button{flex:1;padding:4px 2px;min-height:48px;flex-direction:column;font-size:12px;gap:3px;line-height:1.2;letter-spacing:0}#stepper{bottom:calc(var(--foot) + 70px)}#stepIn{font-size:13px;padding:10px 8px}#guide{padding:25px 21px}.tip{font-size:12px}.stepper{max-width:calc(100vw - 20px)}}@media(max-width:355px){.place .symbol{display:none}.actions button{width:36px}.place{font-size:14px}#stepIn{gap:5px}#count{display:none}}@media(max-height:550px)and (orientation:landscape){:root{--edge:9px}.place{height:41px;font-size:15px}#switch{padding:4px}#switch button{min-height:35px;padding:0 10px;font-size:12px}#stepper{bottom:calc(var(--foot) + 49px);min-height:35px}.stepper>button:not(#stepIn),.actions button{min-height:35px;width:36px}#stepIn{padding-block:5px}#mapWrap,.orbitTools,#pad{bottom:var(--foot)}#mapWrap,.tip{display:none}body[data-mode=compare] #match{--iw:calc((100dvh - var(--foot) - var(--top) - 100px)*.5625)}body[data-mode=compare] #pair{transform:translateY(-42px)}figcaption{padding:3px 6px;font-size:11px;top:6px;left:6px}}body.clean[data-mode=compare] #pair{transform:none}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}@media(max-width:770px)and (orientation:portrait){.orbitTools{flex-direction:row;right:auto;left:50%;transform:translate(-50%);bottom:calc(var(--foot) + 69px)}.orbitTools button{width:46px;min-height:40px}}@media(max-width:355px),(orientation:portrait)and (max-height:635px){figcaption{font-size:11px;padding:5px 7px;top:8px;left:7px}#pair #render figcaption{right:7px}}
+</style>
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<meta name="description" content="Explore a 3D office reconstructed from a short handheld video. Walk inside, orbit the floor plan, or compare six views.">
+<meta property="og:image" content="assets/wide.jpg">
+</head>
+<body data-mode="walk" class="loading">
+<main id="stage">
+<div id="model" role="application" tabindex="0" aria-label="Interactive office. Drag to look around, tap the floor to move, or use the arrow and W A S D keys."></div>
+<img id="cover" src="assets/wide.jpg" alt="The office reconstructed in 3D" draggable="false">
+<section id="stills" hidden aria-label="Path-traced views"><img alt="" id="still" draggable="false"></section>
+<section id="match" hidden aria-label="Compare the video and the reconstruction">
+ <div id="pair">
+  <figure id="source"><img id="sourceImg" alt="Frame of the original video" draggable="false"><figcaption>Video <time id="at"></time></figcaption></figure>
+  <figure id="render"><img id="renderImg" alt="3D model at the fitted camera position" draggable="false"><figcaption>3D render</figcaption></figure>
+  <div id="divider"><span data-icon="swap"></span></div>
+  <input aria-label="Reveal more of the video or render" type="range" min="0" max="100" value="50" id="reveal">
+ </div>
+</section>
+<header id="top">
+ <button class="panel place" id="places" title="Jump to a view" aria-expanded="false" aria-controls="jump">
+  <span class="symbol" data-icon="brand"></span><span id="title">Data Lovers</span><span data-icon="chevron"></span>
+ </button>
+ <div class="panel actions">
+  <button data-icon="refresh" id="reset" title="Reset view" aria-label="Reset view"></button>
+  <button data-icon="download" id="save" title="Save 3D model (.glb)" aria-label="Save 3D model as GLB"></button>
+  <button data-icon="help" id="help" aria-label="Controls and model notes" title="Controls and model notes"></button>
+  <button data-icon="expand" id="expand" title="Full screen" aria-label="Full screen"></button>
+ </div>
+</header>
+<aside hidden id="jump" class="panel" aria-label="Viewpoints"></aside>
+<div id="pad" aria-label="Move around" hidden><span></span><i></i></div>
+<div id="mapWrap" class="panel" hidden>
+ <button id="map" title="Jump to a spot on the plan" aria-label="Jump to a spot on the plan">
+ <svg width="79" height="121" viewBox="-.48 -.45 6 9.1" aria-hidden="true">
+ <path d="M0 0H3.64V4.99H5.07V8.11H0Z" stroke="#fdfaff" stroke-width=".111" fill="#5f6e86" fill-opacity=".4" stroke-linejoin="round"/>
+ <path d="M1.04 1.18H2.31V5.2H2.05V5.78H1.11V5.2H1.04Z M3.12 5.22H4.23V7.08H3.12Z M1.68 7.45H2.99V8.065H1.68Z" fill="#9faec1"/>
+ <path d="M.13 8.11H.79" stroke="#36435a" stroke-width=".2"/>
+ <path id="sight" d="M0 0L-.65 -1.05Q0 -1.39 .65 -1.05Z" fill="#ffe4a8" fill-opacity=".57"/>
+ <circle id="here" cx="0" cy="0" r=".165" fill="#ffdc92" stroke="#fff8e9" stroke-width=".055"/>
+ </svg></button>
+</div>
+<div class="panel orbitTools" hidden id="orbitTools">
+ <button id="plan" data-icon="plan" aria-label="Look straight down" title="Look straight down"></button>
+ <button id="near" data-icon="plus" aria-label="Zoom in" title="Zoom in"></button>
+ <button id="far" data-icon="minus" aria-label="Zoom out" title="Zoom out"></button>
+</div>
+<div class="panel stepper" id="stepper" hidden>
+ <button data-icon="left" id="back" aria-label="Previous view"></button>
+ <button id="stepIn" title="Move to this camera in 3D"><span id="viewName"></span><span id="count"></span><span data-icon="enter"></span></button>
+ <button data-icon="right" id="next" aria-label="Next view"></button>
+</div>
+<div class="tip" id="hint" role="status" aria-live="polite">Loading the 3D room…</div>
+<nav class="panel" id="switch" aria-label="Viewer mode">
+ <button id="walk" data-view="walk" aria-pressed="true"><span data-icon="walk"></span>Walk</button>
+ <button id="orbit" data-view="orbit" aria-pressed="false"><span data-icon="box"></span>Cutaway</button>
+ <button id="photo" data-view="photo" aria-pressed="false"><span data-icon="photo"></span>Renders</button>
+ <button id="compare" data-view="compare" aria-pressed="false"><span data-icon="compare"></span>Compare</button>
+</nav>
+</main>
+<dialog id="guide">
+ <button id="dismiss" data-icon="close" aria-label="Close"></button>
+ <h1>Explore the office</h1>
+ <dl>
+ <dt>Walk</dt><dd>Drag to look around. Tap the floor or the map to move. Use WASD, the arrow keys, or the thumb control on a phone.</dd>
+ <dt>Cutaway</dt><dd>Drag to orbit the room. Use the wheel or pinch to zoom. The plan button looks straight down.</dd>
+ <dt>Renders</dt><dd>Browse five full-resolution views. Use the arrows or swipe. Select a view’s name to stand there in 3D.</dd>
+ <dt>Compare</dt><dd>Check six video frames against renders from matching cameras. On a narrow screen, drag the divider to compare details.</dd>
+ </dl>
+ <p>Press <kbd>H</kbd> to hide the controls and <kbd>R</kbd> to reset.</p>
+ <hr>
+ <p>The room was modeled from a 12.73-second recording. Scale comes from estimated door and desk heights. Occluded surfaces, screen contents and the skyline are approximations. The reference frames are blurred for privacy. The markings on the glass are simulated.</p>
+ <p>The download contains the 3D scene with baked lighting. The viewer compares six camera positions. Walk and Cutaway require WebGL 2.</p>
+</dialog>
+<script type="application/json" id="gallery">{"18":"assets/18.jpg","28":"assets/28.jpg","41":"assets/41.jpg","48":"assets/48.jpg","51":"assets/51.jpg","61":"assets/61.jpg","wide":"assets/wide.jpg","glass":"assets/glass.jpg","bay":"assets/bay.jpg","desk":"assets/desk.jpg","reverse":"assets/reverse.jpg","f48":"assets/from-video-48.jpg","f18":"assets/from-video-18.jpg","f28":"assets/from-video-28.jpg","f51":"assets/from-video-51.jpg","f41":"assets/from-video-41.jpg","f61":"assets/from-video-61.jpg"}</script>
+
+<script src="assets/viewer.js"></script>
+</body></html>
